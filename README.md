@@ -1,1 +1,36 @@
-# SKU-auto
+# SKU.autos
+
+The landing page for [SKU.autos](https://sku.autos/), an independent digital asset owned and developed by Sohadot. It is offered as a name and conceptual identity, not as an operating company, product or service.
+
+## What is here
+
+- `docs/` is the complete published site: plain HTML and CSS, no JavaScript, no build step, no external requests.
+- `design/social-card.html` is the source of the social sharing image. `design/review/` holds full-page screenshots.
+- `tests/` holds the checks.
+
+## Publishing
+
+GitHub Pages can serve the site as it is: deploy from the `main` branch, `/docs` folder. Pages settings, the custom domain and DNS are handled separately by the repository owner. No `CNAME` file is included, because GitHub adds one when the custom domain is set.
+
+## Checks
+
+```
+python3 -m unittest discover tests     # static checks, standard library only
+node tests/browser.js                  # rendered checks, needs Playwright with Chromium
+node tests/browser.js design/review    # the same, and refreshes the screenshots
+```
+
+## The visual idea
+
+Parallel bars stand side by side (identity), turn together through a measured bend (intelligence) and meet a wall with one opening (governed autonomy). One bar passes. That copper line then runs down the whole page as the same item, and copper is reserved for it and for the way to make contact.
+
+| Color | Value | Use |
+|---|---|---|
+| Mineral ivory | `#F0EEE2` | Ground |
+| Industrial green | `#204A36` | Structure and headings |
+| Oxidized copper | `#B57543` | The line. Text uses the darker `#87491D` on ivory and the lighter `#E2AB7E` on green |
+| Industrial sage | `#A1AD89` | Walls and secondary bars |
+
+The typeface is [Archivo](https://github.com/Omnibus-Type/Archivo), subset and self-hosted under the SIL Open Font License (`docs/assets/fonts/OFL.txt`).
+
+If the social image changes, give it a new file name (`-v2`) and update the metadata, because social platforms cache images by address.
