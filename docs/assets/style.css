@@ -42,7 +42,7 @@ p+p{margin-top:1em}
 .top>a{display:block;width:44px;height:44px;flex:none}
 .top ul{display:flex;gap:clamp(16px,2.6vw,40px);font-size:.9375rem;font-weight:500}
 .top li a{display:block;padding:10px 0;text-decoration:none}
-.top li a:hover{text-decoration:underline}
+.top li a:hover,.top [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
 .hero{padding-left:var(--rx);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,4vw,64px)}
 .hero h1{display:contents}
 .domain{grid-column:1/-1;margin-bottom:clamp(20px,2.6vw,40px);font-size:14.9vw;line-height:.98;font-weight:800;font-stretch:125%;letter-spacing:-.055em;margin-left:-.055em;color:var(--green);white-space:nowrap;padding-top:.06em}
@@ -161,6 +161,10 @@ tbody tr:first-child>*{border-top:2px solid var(--green)}
 .mail:hover{text-decoration:underline;background:#edba90}
 .terms{display:grid;gap:18px}
 .terms dt{font-weight:700;color:var(--paper)}
+.directory{margin-top:28px;font-size:.9375rem;font-weight:500}
+.directory+.directory{margin-top:4px}
+.directory ul{display:flex;flex-wrap:wrap;gap:0 24px}
+.directory a{display:block;padding:8px 0}
 .disclosure{margin-top:clamp(56px,7vw,104px);padding-top:26px;border-top:1px solid rgb(240 238 226/.45);display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px;align-items:start}
 
 @media (max-width:900px){
@@ -173,9 +177,11 @@ tbody tr:first-child>*{border-top:2px solid var(--green)}
   .checks li:nth-child(odd)::after{left:calc(var(--rx) - var(--gut))}
   .shelf ul{grid-template-columns:1fr 1fr;row-gap:44px}
 }
+/* On phones the pages go on their own line and the way to acquire stays beside the symbol. */
 @media (max-width:760px){
-  .top{gap:12px}.top ul{gap:16px}
-  body:not(.fw) .top li:not(:nth-last-child(-n+2)){display:none}
+  .top{flex-wrap:wrap;position:relative;gap:0}
+  .top nav{width:100%}.top ul{gap:clamp(12px,4vw,20px);margin-top:4px}
+  .top li:last-child{position:absolute;right:var(--end);top:20px}
 }
 @media (max-width:700px){
   .domain{font-size:14.7vw;margin-top:22px}

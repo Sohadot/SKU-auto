@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontology: Concepts of the Autonomous SKU | SKU.autos</title>
+<meta name="description" content="Definitions, relationships and constraints behind the SKU.autos framework: variant, identifier, offer facts, evidence states, permission and action.">
+<link rel="canonical" href="https://sku.autos/ontology/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f0eee2">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/symbol.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/framework.css">
+<link rel="stylesheet" href="../assets/exhibition.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SKU.autos">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://sku.autos/ontology/">
+<meta property="og:title" content="Ontology: Concepts of the Autonomous SKU">
+<meta property="og:description" content="Definitions, relationships and constraints behind the SKU.autos framework: variant, identifier, offer facts, evidence states, permission and action.">
+<meta property="og:image" content="https://sku.autos/assets/sku-autos-social-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SKU.autos. The Autonomous SKU. From Identity to Autonomy. Parallel bars turn toward a wall; a single copper bar passes through its one opening.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ontology: Concepts of the Autonomous SKU">
+<meta name="twitter:description" content="Definitions, relationships and constraints behind the SKU.autos framework: variant, identifier, offer facts, evidence states, permission and action.">
+<meta name="twitter:image" content="https://sku.autos/assets/sku-autos-social-v1.png">
+<meta name="twitter:image:alt" content="SKU.autos. The Autonomous SKU. From Identity to Autonomy. Parallel bars turn toward a wall; a single copper bar passes through its one opening.">
+</head>
+<body class="fw onto-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="home" href="/" aria-label="SKU.autos, home"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#204a36" stroke-width="6" d="M32 2V20A12 12 0 0 0 44 32H46"/><path fill="none" stroke="#204a36" stroke-width="4" d="M23 2V20A21 21 0 0 0 44 41H46"/><path fill="none" stroke="#b57543" stroke-width="7" d="M13 2V20A31 31 0 0 0 44 51H64"/><path fill="none" stroke="#204a36" stroke-width="5" d="M3.5 2V20A40.5 40.5 0 0 0 44 60.5H46"/><path fill="#7f8c6a" d="M49 2H56V44H49ZM49 58H56V63H49Z"/></svg><span>SKU<b>.</b>autos</span></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/manifesto/">Manifesto</a></li>
+      <li><a href="/ontology/" aria-current="page">Ontology</a></li>
+      <li><a href="/framework/">Framework</a></li>
+      <li><a href="/#acquire">Acquire the name</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="room open" aria-labelledby="h1">
+  <h1 id="h1">Ontology of the Autonomous SKU</h1>
+  <div class="pair">
+    <p class="under">Concepts, relationships and constraints</p>
+    <div>
+      <p class="lead">This page defines the terms the framework uses, how they relate, and the rules that bind them. It is a working vocabulary proposed by Sohadot, not an industry standard.</p>
+      <p>Where an established vocabulary already defines a term, such as <a href="https://schema.org/Product">schema.org</a> for products and offers, this page follows it in meaning and does not replace it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="room dark" aria-labelledby="four">
+  <h2 id="four">Four distinct concepts</h2>
+  <p class="lead">The framework distinguishes four concepts in reasoning about a product and an action.</p>
+  <dl class="four">
+    <div><dt>Knowledge<span class="vh">:</span></dt><dd>what is observed or what a source states, recorded as evidence, not automatically established as true; for example, a price shown on a page with its currency.</dd></div>
+    <div><dt>Inference<span class="vh">:</span></dt><dd>what a system concludes from knowledge, for example that two listings refer to the same variant.</dd></div>
+    <div><dt>Permission<span class="vh">:</span></dt><dd>whether someone with the right to decide has allowed a specific action.</dd></div>
+    <div><dt>Action<span class="vh">:</span></dt><dd>the act itself, such as placing an order.</dd></div>
+  </dl>
+  <p class="fail">Knowledge and inference never become permission on their own. An action requires permission that covers it.</p>
+</section>
+
+<section class="room lit" aria-labelledby="identity">
+  <h2 id="identity">Identity concepts</h2>
+  <dl class="terms-list">
+    <div><dt>Product group<span class="vh">:</span></dt><dd>a family of related items that differ in defined attributes, such as size or color.</dd></div>
+    <div><dt>Variant<span class="vh">:</span></dt><dd>one purchasable member of a product group, distinguished from its siblings by attribute values. The variant is the unit the framework reasons about.</dd></div>
+    <div><dt>Distinguishing attributes<span class="vh">:</span></dt><dd>the attribute values that set a variant apart from its siblings.</dd></div>
+    <div><dt>Sibling variant<span class="vh">:</span></dt><dd>another variant of the same product group.</dd></div>
+    <div><dt>Variant address<span class="vh">:</span></dt><dd>a location, such as a web address, that reaches one variant directly and still reaches it after a reload.</dd></div>
+    <div><dt>SKU (stock keeping unit)<span class="vh">:</span></dt><dd>an identifier assigned by a merchant or organization to distinguish a sellable item or variant within its own systems. Scope: that organization.</dd></div>
+    <div><dt>GTIN<span class="vh">:</span></dt><dd>a trade item number assigned under the GS1 system.</dd></div>
+    <div><dt>Manufacturer part number (MPN)<span class="vh">:</span></dt><dd>an identifier assigned by the maker; meaningful together with the brand.</dd></div>
+    <div><dt>Supplier item number<span class="vh">:</span></dt><dd>an identifier assigned by a supplier in its own catalog.</dd></div>
+    <div><dt>Cross-reference<span class="vh">:</span></dt><dd>a recorded mapping between identifiers from different scopes for the same item.</dd></div>
+    <div><dt>Listing<span class="vh">:</span></dt><dd>a page or result that refers to one or more items, at group or variant level.</dd></div>
+  </dl>
+</section>
+
+<section class="room " aria-labelledby="intelligence">
+  <h2 id="intelligence">Intelligence concepts (offer facts)</h2>
+  <dl class="terms-list">
+    <div><dt>Price and currency<span class="vh">:</span></dt><dd>the stated amount for the variant, with its currency.</dd></div>
+    <div><dt>Availability<span class="vh">:</span></dt><dd>whether the variant, not only its group, can be supplied.</dd></div>
+    <div><dt>Time or validity signal<span class="vh">:</span></dt><dd>a stated time or validity for a price or availability. It is a public signal, not proof that the fact is current.</dd></div>
+    <div><dt>Stable specification<span class="vh">:</span></dt><dd>a property of the variant that does not change with the offer, kept apart from offer state.</dd></div>
+    <div><dt>Fit statement<span class="vh">:</span></dt><dd>what the variant works with, such as vehicle fitment, a connector standard or a battery platform; stated as structured data or precise prose.</dd></div>
+    <div><dt>Condition<span class="vh">:</span></dt><dd>new, used or refurbished.</dd></div>
+    <div><dt>Seller<span class="vh">:</span></dt><dd>the party that sells the item.</dd></div>
+    <div><dt>Fulfillment party<span class="vh">:</span></dt><dd>the party that ships it. They may differ.</dd></div>
+    <div><dt>Delivery and return terms<span class="vh">:</span></dt><dd>stated limits on where the item can go and how it can be returned.</dd></div>
+  </dl>
+</section>
+
+<section class="room lit" aria-labelledby="autonomy">
+  <h2 id="autonomy">Governed Autonomy concepts</h2>
+  <dl class="terms-list">
+    <div><dt>Purchase constraint<span class="vh">:</span></dt><dd>a stated limit on an action, such as a quantity cap or an eligibility rule.</dd></div>
+    <div><dt>Final-price determinant<span class="vh">:</span></dt><dd>a stated factor that can change the final amount, such as a shipping threshold, a fee or a tax condition. A stated determinant is not a known final total.</dd></div>
+    <div><dt>Machine-commerce profile<span class="vh">:</span></dt><dd>a public declaration by a merchant domain of an interface for agent commerce. A missing profile does not show that no interface exists.</dd></div>
+    <div><dt>Authorization<span class="vh">:</span></dt><dd>in this framework, a permission bound to a variant, quantity, amount, currency and valid state.</dd></div>
+    <div><dt>Approval tuple<span class="vh">:</span></dt><dd>in this framework and its illustration, the set {variant, quantity, amount, currency, valid state} that an authorization covers.</dd></div>
+  </dl>
+</section>
+
+<section class="room " aria-labelledby="evidence">
+  <h2 id="evidence">Evidence states</h2>
+  <p class="lead">For observing public pages, the framework records one of five states for each criterion:</p>
+  <dl class="terms-list">
+    <div><dt>Observed match<span class="vh">:</span></dt><dd>public evidence meets the criterion.</dd></div>
+    <div><dt>Observed unmet, conflicting<span class="vh">:</span></dt><dd>public evidence contradicts the criterion.</dd></div>
+    <div><dt>Observed unmet, missing<span class="vh">:</span></dt><dd>a required public field is observably absent.</dd></div>
+    <div><dt>Not verifiable<span class="vh">:</span></dt><dd>the evidence cannot show it either way, including through a tooling limitation.</dd></div>
+    <div><dt>Not applicable<span class="vh">:</span></dt><dd>affirmative evidence that the criterion cannot apply.</dd></div>
+  </dl>
+  <p class="after">For deciding whether to act, The Gate uses three answers: yes, verified; no; cannot be verified.</p>
+</section>
+
+<section class="room sage" aria-labelledby="relationships">
+  <h2 id="relationships">Relationships</h2>
+  <div class="related">
+  <figure class="map">
+    <svg viewBox="0 0 560 720" role="img" aria-label="A product group of several bars. One bar, the variant, runs on in copper. Identifiers reach it from the left: SKU, GTIN, MPN and supplier item number. The offer reaches it from the right. It passes a wall marked authorization through one opening and arrives at action.">
+      <g class="g" stroke-width="10"><path d="M130 50V150M185 50V150M390 50V150M445 50V150"/><path stroke-width="24" d="M335 50V150"/></g>
+      <path class="g" stroke-width="5" d="M100 170V184H475V170"/>
+      <g class="g" stroke-width="5"><path d="M154 270H280M154 320H280M154 370H280M154 420H280M280 345H400"/></g>
+      <path class="s" stroke-width="20" d="M40 530H258M302 530H520"/>
+      <path class="c" stroke-width="16" d="M280 50V690"/>
+      <g class="ground"><path d="M205 192H355V226H205Z"/></g>
+      <text x="280" y="34" text-anchor="middle">Product group</text><text class="b" x="280" y="217" text-anchor="middle">Variant</text>
+      <g text-anchor="end"><text x="142" y="277">SKU</text><text x="142" y="327">GTIN</text><text x="142" y="377">MPN</text><text x="142" y="415">Supplier</text><text x="142" y="439">item number</text></g>
+      <text x="412" y="352">Offer</text>
+      <text x="40" y="508">Authorization</text><text class="b" x="308" y="686">Action</text>
+    </svg>
+  </figure>
+    <ul>
+      <li>In the observed product-group context, a product group has one or more variants; a variant is a member of that group.</li>
+      <li>A variant has distinguishing attributes and may have a variant address.</li>
+      <li>An identifier is assigned within a scope; for a variant-level decision, evidence must establish that it denotes that variant rather than its group. The scopes are: a SKU within an organization, a GTIN within the GS1 system, an MPN within a brand, a supplier item number within a supplier's catalog.</li>
+      <li>A cross-reference relates identifiers of different scopes that denote the same variant.</li>
+      <li>An offer relates a variant to a price and currency, availability, condition, seller, fulfillment party, terms and an optional validity signal.</li>
+      <li>In this framework, an authorization covers exactly one approval tuple.</li>
+      <li>An action requires an authorization whose approval tuple matches the current state.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="room dark" aria-labelledby="constraints">
+  <h2 id="constraints">Constraints</h2>
+  <p class="lead">These constraints apply within this proposed framework and its illustration, The Gate. They are not a claim about every payment or authorization system.</p>
+  <ol class="rules">
+    <li><b>1.</b> <span>No identifier, structured markup or cart inclusion grants permission.</span></li>
+    <li><b>2.</b> <span>Identity before everything: the line cannot pass beyond the identity check if the exact variant is not established.</span></li>
+    <li><b>3.</b> <span>Unknown is not yes: any check that cannot be verified stops the line.</span></li>
+    <li><b>4.</b> <span>Any change to the variant, quantity, amount or currency, or loss of valid state, invalidates a prior authorization; it does not revive if the change is reversed.</span></li>
+    <li><b>5.</b> <span>A public time or validity signal is not proof that a fact is current.</span></li>
+    <li><b>6.</b> <span>A missing public field says nothing about a merchant's internal data.</span></li>
+    <li><b>7.</b> <span>Not applicable requires affirmative evidence; absence of a statement is never not applicable.</span></li>
+    <li><b>8.</b> <span>Authorization is not observable on a public product page.</span></li>
+  </ol>
+</section>
+
+<section class="room lit" aria-labelledby="practice">
+  <h2 id="practice">From principle to practice</h2>
+  <table class="trace-table">
+      <thead><tr><th scope="col">Principle (Manifesto)</th><th scope="col">Ontology terms</th><th scope="col">Framework criteria</th><th scope="col">The Gate</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The object comes first</th><td data-l="Ontology terms">variant, distinguishing attributes, variant address, listing</td><td data-l="Framework criteria">variant address that survives reload; visible distinguishing attributes; same explicitly referenced variant from listing to page</td><td data-l="The Gate">Exact variant</td></tr>
+        <tr><th scope="row">Identity is local</th><td data-l="Ontology terms">SKU, GTIN, MPN, supplier item number, cross-reference, product group</td><td data-l="Framework criteria">merchant identifier distinct from a sibling's; GTIN, or MPN with brand; product group distinguished from variant; structured data consistent with the visible page</td><td data-l="The Gate">Exact variant</td></tr>
+        <tr><th scope="row">Knowing is not permitting</th><td data-l="Ontology terms">knowledge, inference, permission, action; offer facts</td><td data-l="Framework criteria">price with currency; variant-level availability; condition; seller identity; delivery and return terms; stable specifications kept apart</td><td data-l="The Gate">Price and currency; Availability</td></tr>
+        <tr><th scope="row">The object comes first (fit to the stated need)</th><td data-l="Ontology terms">fit statement</td><td data-l="Framework criteria">sector fit evidence</td><td data-l="The Gate">Fit</td></tr>
+        <tr><th scope="row">Unknown is not yes</th><td data-l="Ontology terms">evidence states; cannot be verified</td><td data-l="Framework criteria">not verifiable as a result in its own right; a public time or validity signal</td><td data-l="The Gate">every check starts at cannot be verified</td></tr>
+        <tr><th scope="row">Permission is bound and expires</th><td data-l="Ontology terms">authorization, approval tuple, purchase constraint, final-price determinant</td><td data-l="Framework criteria">stated purchase constraints; final-price determinants; authorization recorded as not verifiable</td><td data-l="The Gate">Eligibility; Authorization; stale approval</td></tr>
+        <tr><th scope="row">Autonomy means self-governing</th><td data-l="Ontology terms">authorization, purchase constraint, final-price determinant, machine-commerce profile</td><td data-l="Framework criteria">stated purchase constraints; final-price determinants; publicly declared machine-commerce profile; authorization recorded as not verifiable</td><td data-l="The Gate">Eligibility; Authorization</td></tr>
+        <tr><th scope="row">The line is one line</th><td data-l="Ontology terms">variant, offer facts, approval tuple, shared across the three layers</td><td data-l="Framework criteria">all Identity, Intelligence and Governed Autonomy criteria</td><td data-l="The Gate">all six checks; the line stops at the first check that is not a verified yes</td></tr>
+        <tr><th scope="row">Across industries</th><td data-l="Ontology terms">variant, fit statement, stable specification</td><td data-l="Framework criteria">visible distinguishing attributes; stable specifications kept apart from offer state; sector fit evidence</td><td data-l="The Gate">Exact variant; Fit</td></tr>
+        <tr><th scope="row">What a public page can and cannot show</th><td data-l="Ontology terms">machine-commerce profile</td><td data-l="Framework criteria">publicly declared machine-commerce profile, by one unauthenticated read</td><td data-l="The Gate">none</td></tr>
+      </tbody>
+  </table>
+</section>
+
+<section class="room dark finish" aria-label="Where to go next">
+  <nav class="onward" aria-label="Acquisition"><a class="mail" href="/#acquire">Strategic acquisition</a></nav>
+  <footer class="disclosure">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="none" stroke="#f0eee2" stroke-width="6" d="M32 2V20A12 12 0 0 0 44 32H46"/><path fill="none" stroke="#f0eee2" stroke-width="4" d="M23 2V20A21 21 0 0 0 44 41H46"/><path fill="none" stroke="#d08c57" stroke-width="7" d="M13 2V20A31 31 0 0 0 44 51H64"/><path fill="none" stroke="#f0eee2" stroke-width="5" d="M3.5 2V20A40.5 40.5 0 0 0 44 60.5H46"/><path fill="#a1ad89" d="M49 2H56V44H49ZM49 58H56V63H49Z"/></svg>
+    <p class="small">SKU.autos is an independent digital asset owned and developed by Sohadot. It is offered as a name and conceptual identity, not as an operating company, product or service.</p>
+  </footer>
+  <nav class="directory" aria-label="More of SKU.autos">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/manifesto/">Manifesto</a></li>
+      <li><a href="/framework/">Framework</a></li>
+      <li><a href="/framework/#gate">The Gate</a></li>
+    </ul>
+  </nav>
+</section>
+</main>
+</body>
+</html>
