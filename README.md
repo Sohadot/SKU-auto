@@ -4,9 +4,9 @@ The site for [SKU.autos](https://sku.autos/), an independent digital asset owned
 
 ## What is here
 
-- `docs/` is the complete published site: plain HTML and CSS, no build step, no external requests. The landing page has no JavaScript. `docs/framework/` has one small script, `assets/gate.js`, for the Gate illustration; without it the page shows the same cases as a table.
+- `docs/` is the complete published site: plain HTML and CSS, no build step, no external requests. Four pages: the landing page, `manifesto/`, `ontology/` and `framework/`. Only `framework/` has one small script, `assets/gate.js`, for the Gate illustration; without it the page shows the same cases as a table.
 - `design/social-card.html` is the source of the social sharing image. `design/review/` holds two screenshots of the landing page from its first release; later ones are not kept here.
-- `tests/` holds the checks. `tests/framework_copy.txt` is the approved text of `/framework/`, and the page must match it word for word.
+- `tests/` holds the checks. `tests/*_copy.txt` hold the approved text of the manifesto, ontology and framework pages, and each page must match its file word for word.
 
 ## Publishing
 

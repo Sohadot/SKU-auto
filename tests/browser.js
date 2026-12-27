@@ -12,29 +12,60 @@ const server = http.createServer((req, res) => {
   res.end(fs.readFileSync(file));
 });
 
-// The menu shows the way to the other page and to acquisition, on one line, at every width.
-async function menus(browser, url) {
-  for (const [path_, want] of [["", ["/framework/", "#acquire"]], ["framework/", ["/", "/#acquire"]]]) {
+// Every page: the menu shows every other page, nothing in the header touches, nothing leaves its frame.
+async function everyPage(browser, url) {
+  const names = ["", "manifesto/", "ontology/", "framework/"], problems = [];
+  await Promise.all(names.map(async name => {
     const page = await browser.newPage({ reducedMotion: "reduce" });
-    await page.goto(url + path_);
+    page.on("console", m => problems.push(name + m.text()));
+    page.on("pageerror", e => problems.push(name + e));
+    page.on("request", r => { if (!r.url().startsWith(url)) problems.push("external: " + r.url()); });
+    await page.goto(url + name);
     await page.evaluate(() => document.fonts.ready);
-    for (const width of [320, 360, 390, 480, 481, 560, 561, 700, 701, 760, 761, 768, 900, 1024, 1440]) {
+    for (const width of [320, 345, 346, 360, 390, 400, 401, 480, 560, 700, 701, 760, 761, 900, 901, 1024, 1440, 1920, 2560]) {
       await page.setViewportSize({ width, height: 800 });
       const r = await page.evaluate(() => {
+        const W = document.documentElement.clientWidth, box = e => e.getBoundingClientRect();
         const links = [...document.querySelectorAll(".top nav a")].filter(a => a.offsetWidth);
-        const b = links.map(a => a.getBoundingClientRect());
-        return { hrefs: links.map(a => a.getAttribute("href")), tops: new Set(b.map(x => Math.round(x.top))).size, tall: Math.max(...b.map(x => x.height)), low: Math.min(...b.map(x => x.height)), right: Math.max(...b.map(x => x.right)) <= innerWidth };
+        const all = [...document.querySelectorAll(".top > a"), ...links], touching = [];
+        all.forEach((x, i) => all.slice(i + 1).forEach(y => {
+          const p = box(x), q = box(y);
+          if (p.left < q.right + 6 && q.left < p.right + 6 && p.top < q.bottom && q.top < p.bottom) touching.push(x.textContent + "/" + y.textContent);
+        }));
+        const spill = [...document.querySelectorAll("h1,h2,h3,p,dt,dd,a,li,td,th,figure text")].filter(e => {
+          const b = box(e), f = e.tagName === "text" ? box(e.closest("svg")) : { left: 0, right: W };
+          return b.width && !e.matches(".skip") && (b.right > f.right + 1 || b.left < f.left - 1);
+        }).map(e => e.textContent.slice(0, 40));
+        return { hrefs: links.map(a => a.getAttribute("href").replace(/^\/#/, "#")), touching, tall: links.filter(a => box(a).height > 50).length, spill, over: document.documentElement.scrollWidth - W };
       });
-      for (const h of want) assert(r.hrefs.includes(h), `${h} in the menu at ${width}`);
-      assert(r.tops === 1 && r.tall < 60 && r.low >= 24 && r.right, `menu on one line at ${width} on /${path_}: ${JSON.stringify(r)}`);
+      const want = [...(name ? ["/"] : []), "/manifesto/", "/ontology/", "/framework/", "#acquire"];
+      assert.deepEqual(r, { hrefs: want, touching: [], tall: 0, spill: [], over: 0 }, `/${name} at ${width}: ${JSON.stringify(r)}`);
+    }
+    if (shots && !["", "framework/"].includes(name)) for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.screenshot({ path: path.join(shots, `${name.slice(0, -1)}-${width}.png`), fullPage: true });
+    }
+    // Follow every link in the menu and at the foot, at phone size, and tab through the page.
+    await page.setViewportSize({ width: 390, height: 800 });
+    const count = await page.locator(".top nav a, .directory a, .jump a, .onto a, .onward a").count();
+    for (let i = 0; i < count; i++) {
+      await page.goto(url + name);
+      const link = page.locator(".top nav a, .directory a, .jump a, .onto a, .onward a").nth(i);
+      const to = await link.evaluate(a => a.href);
+      await link.click(); await page.waitForURL(to);
+      assert(await page.evaluate(() => !!document.querySelector("h1") && (!location.hash || !!document.querySelector(location.hash))), `${to} from /${name}`);
+    }
+    if (name && name !== "framework/") {
+      await page.goto(url + name);
+      for (let i = await page.locator("a").count(); i > 0; i--) {
+        await page.keyboard.press("Tab");
+        const f = await page.evaluate(() => { const e = document.activeElement, b = e.getBoundingClientRect(); return { t: e.textContent, ok: getComputedStyle(e).outlineStyle === "solid" && b.bottom > 0 && b.top < innerHeight }; });
+        assert(f.ok, `focus shown on ${f.t} on /${name}`);
+      }
     }
     await page.close();
-  }
-  const page = await browser.newPage({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" });
-  for (const [from, link, to] of [["", ".top a[href='/framework/']", "framework/"], ["", ".second", "framework/"], ["framework/", ".top nav a[href='/']", ""], ["framework/", ".home", ""], ["framework/", ".top a[href='/#acquire']", "#acquire"]]) {
-    await page.goto(url + from); await page.click(link); assert.equal(page.url(), url + to, `${link} from /${from}`);
-  }
-  await page.close();
+  }));
+  assert.deepEqual(problems, [], "console or network");
 }
 
 async function framework(browser, url) {
@@ -206,7 +237,7 @@ async function framework(browser, url) {
     await page.keyboard.press("Tab"); await page.keyboard.press("Enter");
     assert.equal(await page.evaluate(() => document.activeElement.id), "main", "skip link moves focus");
     await page.close();
-    await Promise.all([framework(browser, url), menus(browser, url)]);
+    await Promise.all([framework(browser, url), everyPage(browser, url)]);
     console.log("browser checks passed");
   } finally { await browser.close(); server.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
