@@ -85,6 +85,7 @@ h1{font-size:clamp(2.4rem,12.4vw,3.6rem);line-height:.92;font-weight:750;font-st
 .end.room::before{bottom:auto;height:calc(clamp(64px,8vw,120px) + .5 * clamp(2.1rem,5vw,4.25rem))}
 .end::after{content:"";position:absolute;left:var(--rx);width:calc(var(--gut) - var(--rx) - 10px);height:4px;background:var(--copper);top:calc(clamp(64px,8vw,120px) + .5 * clamp(2.1rem,5vw,4.25rem))}
 
+@media (max-width:560px){.fw .top{flex-wrap:wrap}.fw .top nav{width:100%}.fw .top ul{gap:20px}}
 @media (max-width:900px){
   html{scroll-padding-bottom:130px}
   .layer,.criteria{grid-template-columns:minmax(0,1fr)}

@@ -54,6 +54,9 @@ p+p{margin-top:1em}
 .small{font-size:.9375rem;line-height:1.5}
 .plate{display:inline-block;background:var(--green);color:var(--paper);padding:15px 24px;font-weight:600;text-decoration:none;border-radius:3px}
 .plate:hover{background:var(--deep);text-decoration:underline}
+.ways{display:flex;flex-wrap:wrap;gap:12px}
+.second{display:inline-block;padding:13px 22px;border:2px solid var(--green);border-radius:3px;color:var(--green);font-weight:600;text-decoration:none}
+.second:hover{background:var(--green);color:var(--paper);text-decoration:underline}
 .work{grid-column:2;grid-row:2/4;background:var(--green);overflow:hidden;align-self:stretch;aspect-ratio:1000/660;width:100%;max-height:max(400px,calc(100vh - 14.9vw - 130px));position:relative}
 .work svg{position:absolute;inset:0;height:100%}
 .work text{font:500 19px Archivo,Arial,sans-serif;fill:var(--ivory)}
@@ -170,8 +173,11 @@ tbody tr:first-child>*{border-top:2px solid var(--green)}
   .checks li:nth-child(odd)::after{left:calc(var(--rx) - var(--gut))}
   .shelf ul{grid-template-columns:1fr 1fr;row-gap:44px}
 }
+@media (max-width:760px){
+  .top{gap:12px}.top ul{gap:16px}
+  body:not(.fw) .top li:not(:nth-last-child(-n+2)){display:none}
+}
 @media (max-width:700px){
-  .top li:not(:last-child){display:none}
   .domain{font-size:14.7vw;margin-top:22px}
   .parts{grid-template-columns:minmax(0,1fr);gap:44px}
   .parts dt{font-size:18vw}

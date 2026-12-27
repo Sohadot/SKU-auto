@@ -12,6 +12,31 @@ const server = http.createServer((req, res) => {
   res.end(fs.readFileSync(file));
 });
 
+// The menu shows the way to the other page and to acquisition, on one line, at every width.
+async function menus(browser, url) {
+  for (const [path_, want] of [["", ["/framework/", "#acquire"]], ["framework/", ["/", "/#acquire"]]]) {
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    await page.goto(url + path_);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 360, 390, 480, 481, 560, 561, 700, 701, 760, 761, 768, 900, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      const r = await page.evaluate(() => {
+        const links = [...document.querySelectorAll(".top nav a")].filter(a => a.offsetWidth);
+        const b = links.map(a => a.getBoundingClientRect());
+        return { hrefs: links.map(a => a.getAttribute("href")), tops: new Set(b.map(x => Math.round(x.top))).size, tall: Math.max(...b.map(x => x.height)), low: Math.min(...b.map(x => x.height)), right: Math.max(...b.map(x => x.right)) <= innerWidth };
+      });
+      for (const h of want) assert(r.hrefs.includes(h), `${h} in the menu at ${width}`);
+      assert(r.tops === 1 && r.tall < 60 && r.low >= 24 && r.right, `menu on one line at ${width} on /${path_}: ${JSON.stringify(r)}`);
+    }
+    await page.close();
+  }
+  const page = await browser.newPage({ viewport: { width: 390, height: 800 }, reducedMotion: "reduce" });
+  for (const [from, link, to] of [["", ".top a[href='/framework/']", "framework/"], ["", ".second", "framework/"], ["framework/", ".top nav a[href='/']", ""], ["framework/", ".home", ""], ["framework/", ".top a[href='/#acquire']", "#acquire"]]) {
+    await page.goto(url + from); await page.click(link); assert.equal(page.url(), url + to, `${link} from /${from}`);
+  }
+  await page.close();
+}
+
 async function framework(browser, url) {
   const problems = [], requests = [];
   const open = async (options = {}) => {
@@ -181,7 +206,7 @@ async function framework(browser, url) {
     await page.keyboard.press("Tab"); await page.keyboard.press("Enter");
     assert.equal(await page.evaluate(() => document.activeElement.id), "main", "skip link moves focus");
     await page.close();
-    await framework(browser, url);
+    await Promise.all([framework(browser, url), menus(browser, url)]);
     console.log("browser checks passed");
   } finally { await browser.close(); server.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
