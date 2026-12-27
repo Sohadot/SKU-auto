@@ -103,7 +103,7 @@ class SiteTest(unittest.TestCase):
     def test_sitemap_and_robots(self):
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = [e.text for e in ET.parse(ROOT / "sitemap.xml").iterfind(".//s:loc", ns)]
-        self.assertEqual(locs, [URL])
+        self.assertEqual(locs, [URL, URL + "framework/"])
         self.assertIn(f"Sitemap: {URL}sitemap.xml", (ROOT / "robots.txt").read_text())
 
     def test_internal_links_and_files_resolve(self):
@@ -115,6 +115,8 @@ class SiteTest(unittest.TestCase):
                     continue
                 if ref.startswith("#"):
                     self.assertIn(ref[1:], ids)
+                elif ref.startswith("/"):
+                    self.assertTrue((ROOT / ref[1:] / "index.html").is_file(), ref)
                 else:
                     self.assertTrue((ROOT / ref).is_file(), ref)
         for ref in re.findall(r"url\(([^)]+)\)", self.css):
@@ -156,6 +158,60 @@ class SiteTest(unittest.TestCase):
             if (text, ground) == ("copper-ink", "sage-lit"):
                 continue  # not used together
             self.assertGreaterEqual(contrast(c[text], c[ground]), 4.5, f"{text} on {ground}")
+
+    def test_framework_is_linked_once(self):
+        self.assertEqual(len(self.page.all("a", href="/framework/")), 1)
+
+
+class FrameworkTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "framework/index.html").read_text(encoding="utf-8")
+        cls.script = (ROOT / "assets/gate.js").read_text(encoding="utf-8")
+        cls.css = (ROOT / "assets/framework.css").read_text(encoding="utf-8")
+        cls.page = Page(cls.html)
+
+    def test_text_is_exactly_the_approved_copy(self):
+        """Everything in <main> except the Gate's own controls and its table."""
+        main = re.search(r"<main.*?</main>", self.html, re.S).group()
+        main = re.sub(r'  <div class="static".*?(?=</section>)', "", main, flags=re.S)
+        self.assertNotIn("gate-app", main)
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r"<(?=/?(p|h\d|li|div|section)\b)", " <", main)))
+        approved = (Path(__file__).parent / "framework_copy.txt").read_text(encoding="utf-8")
+        self.maxDiff = None
+        # The disclosure closes the page, after the acquisition link.
+        lines = approved.strip().split("\n")
+        self.assertEqual(lines[-1], "Strategic acquisition")
+        lines[-2:] = lines[:-3:-1]
+        self.assertEqual(text.split(), " ".join(lines).split())
+
+    def test_metadata(self):
+        meta = {a.get("name") or a.get("property"): a.get("content") for a in self.page.all("meta")}
+        self.assertIn("<title>The Autonomous SKU: A Framework for Agentic Commerce | SKU.autos</title>", self.html)
+        self.assertEqual(meta["description"], "A framework proposed by Sohadot. Three questions before a system acts on a product: which exact variant, what is known about it, and is the action allowed?")
+        self.assertEqual(self.page.all("link", rel="canonical")[0]["href"], URL + "framework/")
+        self.assertEqual(meta["og:url"], URL + "framework/")
+        self.assertEqual({meta["og:image"], meta["twitter:image"]}, {CARD})
+        data = json.loads(re.search(r'ld\+json">(.*?)</script>', self.html, re.S).group(1))
+        self.assertEqual((data["@type"], data["isPartOf"]["@type"]), ("WebPage", "WebSite"))
+
+    def test_headings_and_files(self):
+        levels = [level for level, _ in self.page.headings]
+        self.assertEqual((levels[0], levels.count(1)), (1, 1))
+        for previous, current in zip(levels, levels[1:]):
+            self.assertLessEqual(current, previous + 1)
+        ids = [a["id"] for _, a in self.page.tags if a.get("id")]
+        self.assertEqual(len(ids), len(set(ids)))
+        for tag, attrs in self.page.tags:
+            ref = attrs.get("src") or attrs.get("href") or ""
+            if ref.startswith("../"):
+                self.assertTrue((ROOT / ref[3:]).is_file(), ref)
+        self.assertIn('id="acquire"', (ROOT / "index.html").read_text(encoding="utf-8"))
+
+    def test_gate_has_no_network_storage_or_evaluated_code(self):
+        self.assertNotRegex(self.script, r"fetch|XMLHttp|WebSocket|EventSource|sendBeacon|import\b|storage|indexedDB|cookie|https?:|eval|innerHTML|location")
+        self.assertNotRegex(self.css, r"https?:|@import|url\(")
+        self.assertEqual([a["src"] for a in self.page.all("script") if "src" in a], ["../assets/gate.js"])
 
 
 if __name__ == "__main__":

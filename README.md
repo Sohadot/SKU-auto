@@ -1,12 +1,12 @@
 # SKU.autos
 
-The landing page for [SKU.autos](https://sku.autos/), an independent digital asset owned and developed by Sohadot. It is offered as a name and conceptual identity, not as an operating company, product or service.
+The site for [SKU.autos](https://sku.autos/), an independent digital asset owned and developed by Sohadot. It is offered as a name and conceptual identity, not as an operating company, product or service.
 
 ## What is here
 
-- `docs/` is the complete published site: plain HTML and CSS, no JavaScript, no build step, no external requests.
+- `docs/` is the complete published site: plain HTML and CSS, no build step, no external requests. The landing page has no JavaScript. `docs/framework/` has one small script, `assets/gate.js`, for the Gate illustration; without it the page shows the same cases as a table.
 - `design/social-card.html` is the source of the social sharing image. `design/review/` holds full-page screenshots.
-- `tests/` holds the checks.
+- `tests/` holds the checks. `tests/framework_copy.txt` is the approved text of `/framework/`, and the page must match it word for word.
 
 ## Publishing
 

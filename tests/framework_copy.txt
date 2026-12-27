@@ -1,0 +1,39 @@
+The Autonomous SKU
+A framework for agentic commerce, proposed by Sohadot
+Before a system can act on a product, it has to be sure which product it means, what is known about it, and whether it is allowed to act. This page sets out those three questions as one line of checks: Identity, Intelligence and governed Autonomy.
+It is a working framework, not an industry standard, a certification or a readiness score.
+Why the SKU is the fixed point
+A stock keeping unit is an identifier assigned by a merchant or organization to distinguish a sellable item or variant within its own systems. It is local by nature: the same product can carry a different SKU at another merchant, a GTIN assigned under the GS1 system, a manufacturer part number and a supplier's own item number. Practitioners work with these distinctions in item masters, golden records and supplier cross-references.
+Within an organization's systems, the SKU is intended to anchor the item while price, stock and terms change around it. That makes it a useful fixed point for the checks below, not a guarantee that identity has been preserved. It never grants permission: a SKU, a GTIN, structured markup or an item in a cart does not authorize anything.
+The .autos extension is marketed for the automotive trade. In SKU.autos we also read autos through its Greek root, “self,” as in autonomy: self-governing, with law inside the word. This is our conceptual reading, not the registry's definition of the extension. Cars are one application among several.
+Three layers, one line
+Identity: which exact variant?
+Not the product family, but the one purchasable variant: the navy knit in size M, the 2 TB model, the tool-only version rather than the kit, the case of 12 rather than the single. A system should be able to reach that variant at its own address, read the attributes that set it apart from its siblings, and find the same variant again after a reload or a handoff.
+Intelligence: what is publicly stated about it, and how recently?
+Price with currency, availability for this variant rather than the group, condition, who sells it and who fulfills it, delivery and return terms, and what it works with: vehicle fitment in automotive, connectors and standards in electronics, battery platform or chuck size in tools. A public page can state these facts and a time or validity for them. It cannot by itself establish that they are current or reveal the merchant's internal data.
+Governed Autonomy: what would an action need?
+Stated purchase limits, what can change the final amount, whether the merchant declares a machine-commerce interface, and real authorization bound to the variant, quantity, amount, currency and valid state. Actual authorization cannot be established from the public product pages in this study. It must be established through the appropriate buyer approval or authorization process, not inferred from an identifier, product data or a cart.
+The line holds only if the variant identified is the variant understood, and the variant any authorization covers. If one link is unknown or stale, the right outcome is to stop and say why.
+The Gate
+The Gate is a fictional illustration. It runs in your browser with invented data, makes no network calls of its own and stores nothing.
+Take the fictional KNIT-NAVY-M. First confirm the exact variant and that it fits the stated need. Then answer four checks: price and currency, availability, eligibility, and authorization. Each answer is yes, no or cannot be verified. The line passes only when every answer is a verified yes in the illustration. Change the variant, quantity, amount or currency after approval, or let the approval become stale, and the previous approval no longer counts.
+Three ready-made cases show where it stops: the right identifier but an unmet fit requirement; a fresh record but no authorization; an approval that went stale after the amount changed.
+It is not a product, a purchase, an AI agent or a score.
+How the framework is being tested
+On 27 December 2026, Sohadot observed a small, purposively chosen set of public product pages across automotive parts, consumer electronics and professional tools in a US/USD study context. Each unit is one purchasable variant, checked against 19 criteria fixed and dated before assessment.
+Each criterion is coded as observed match, observed unmet (conflicting, or a required public field observably missing), not verifiable, or not applicable. “Not verifiable” is a result in its own right: a field that cannot be observed, including through a tooling limitation, is not evidence that a merchant lacks it internally. Authorization is coded not verifiable for every page by design. Two coders assessed the same private evidence independently; their original agreement and the limitations will be reported with any published results.
+Any findings published will first be verified. They will describe the pages observed, not a sector or a market. Merchants will not be named, ranked or given composite scores.
+The criteria
+Identity: variant address that survives reload; visible distinguishing attributes; merchant identifier distinct from a sibling's; GTIN, or manufacturer part number with brand; structured data consistent with the visible page; product group distinguished from variant; the same explicitly referenced variant from listing to page.
+Intelligence: price with currency; variant-level availability; a public time or validity signal; stable specifications kept apart from offer state; sector fit evidence; condition; seller identity, with fulfillment recorded separately; delivery and return terms.
+Governed Autonomy: stated purchase constraints; final-price determinants; a publicly declared machine-commerce profile, where observable through a single unauthenticated read of its public profile; authorization, recorded as not verifiable from the public page.
+Questions this framework is meant to help with
+Does the feed, the page and the checkout name the same variant?
+Is the GTIN tied to the variant or to the parent?
+When a page says it fits, is that a structured field or a sentence?
+When an agent picks a product, what separate evidence would justify the purchase?
+Boundaries
+This framework is proposed by Sohadot. It does not describe any merchant's internal systems, does not claim that any page or company is ready for autonomous commerce, and does not implement or certify any protocol. References to published specifications and guidance (GS1, schema.org, Google's product variant guidance, the Universal Commerce Protocol and AP2) describe documented mechanisms, not endorsement or affiliation.
+All rights reserved to the original text and illustration, to the extent owned.
+SKU.autos is an independent digital asset owned and developed by Sohadot. It is offered as a name and conceptual identity, not as an operating company, product or service.
+Strategic acquisition
