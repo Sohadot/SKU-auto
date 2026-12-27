@@ -159,8 +159,8 @@ class SiteTest(unittest.TestCase):
                 continue  # not used together
             self.assertGreaterEqual(contrast(c[text], c[ground]), 4.5, f"{text} on {ground}")
 
-    def test_framework_is_linked_once(self):
-        self.assertEqual(len(self.page.all("a", href="/framework/")), 1)
+    def test_framework_is_linked_from_menu_entrance_and_idea(self):
+        self.assertEqual(len(self.page.all("a", href="/framework/")), 3)
 
 
 class FrameworkTest(unittest.TestCase):
@@ -207,6 +207,10 @@ class FrameworkTest(unittest.TestCase):
             if ref.startswith("../"):
                 self.assertTrue((ROOT / ref[3:]).is_file(), ref)
         self.assertIn('id="acquire"', (ROOT / "index.html").read_text(encoding="utf-8"))
+
+    def test_menu_leads_home_and_to_acquisition(self):
+        header = Page(re.search(r"<header.*?</header>", self.html, re.S).group())
+        self.assertEqual([a["href"] for a in header.all("a")], ["/", "/", "#gate", "/#acquire"])
 
     def test_gate_has_no_network_storage_or_evaluated_code(self):
         self.assertNotRegex(self.script, r"fetch|XMLHttp|WebSocket|EventSource|sendBeacon|import\b|storage|indexedDB|cookie|https?:|eval|innerHTML|location")
