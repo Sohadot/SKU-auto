@@ -68,6 +68,12 @@ async function everyPage(browser, url) {
   assert.deepEqual(problems, [], "console or network");
 }
 
+async function choose(page, name) {
+  if (name === "changed") { await page.click("[data-case=all]"); await page.selectOption("#g-qty", "3"); }
+  else if (await page.locator(`[data-case=${name}]`).count()) await page.click(`[data-case=${name}]`);
+  else { await page.click("[data-case=all]"); await page.selectOption("#g-more", name); }
+}
+
 async function framework(browser, url) {
   const problems = [], requests = [];
   const open = async (options = {}) => {
@@ -82,11 +88,12 @@ async function framework(browser, url) {
 
   for (const width of [320, 375, 390, 700, 768, 900, 901, 1024, 1280, 1440, 1920, 2560]) {
     const page = await open({ viewport: { width, height: 900 } });
-    for (const name of ["reset", "all", "fit", "none", "stale"]) {
-      await page.click(`[data-case=${name}]`);
+    for (const name of ["all", "fit", "none", "stale", "group", "split", "vague", "refused", "changed"]) {
+      await choose(page, name);
+      await page.evaluate(() => document.querySelectorAll("#gate details").forEach(d => { d.open = true; }));
       const r = await page.evaluate(() => {
         const W = document.documentElement.clientWidth;
-        const spill = [...document.querySelectorAll("h1,h2,h3,p,dt,dd,a,li,legend,label,button,select")].filter(e => {
+        const spill = [...document.querySelectorAll("h1,h2,h3,p,dt,dd,a,li,b,summary,label,button,select")].filter(e => {
           const b = e.getBoundingClientRect(); return b.width && !e.matches(".skip") && (b.right > W + 1 || b.left < -1);
         }).map(e => e.textContent.slice(0, 40));
         const pic = document.querySelector(".docket > svg").getBoundingClientRect();
@@ -99,10 +106,10 @@ async function framework(browser, url) {
     if (shots && (width === 1440 || width === 390)) {
       const size = width === 1440 ? "desktop-1440" : "mobile-390";
       await page.addStyleTag({ content: ".result,.side{position:static!important}" }); // pinned bars mislead in a full-length picture
-      await page.click("[data-case=reset]");
+      await choose(page, "none");
       await page.screenshot({ path: path.join(shots, `framework-${size}.png`), fullPage: true });
-      for (const name of ["all", "stale"]) {
-        await page.click(`[data-case=${name}]`);
+      for (const name of ["all", "stale", "split", "changed"]) {
+        await choose(page, name);
         await page.locator("#gate").screenshot({ path: path.join(shots, `gate-${name}-${size}.png`) });
       }
     }
@@ -114,59 +121,83 @@ async function framework(browser, url) {
   const names = ["Exact variant", "Fit", "Price and currency", "Availability", "Eligibility", "Authorization"];
   const PASS = "The line passes. Every check is a verified yes, for this variant, quantity and amount.";
   const no = n => `Stopped at ${n}. The answer is no.`, unknown = n => `Stopped at ${n}. It cannot be verified, and unknown is not yes.`;
-  const STALE = "The previous approval no longer matches the variant, quantity, amount, currency or valid state. Ask again.";
-  const say = () => page.textContent("#g-result"), preset = n => page.click(`[data-case=${n}]`);
-  const set = (n, v) => page.locator(`fieldset[data-check="${n}"] input[value="${v}"]`).check();
+  const STALE = "Stopped at Authorization. The previous approval no longer matches the variant, quantity, amount, currency or valid state. Ask again.";
+  const say = () => page.textContent("#g-result"), row = n => page.locator("#g-walls .check").nth(names.indexOf(n));
+  const again = n => row(n).locator(".again").click(), shows = async (n, answer, reason) => assert.deepEqual([await row(n).locator(".verdict b").textContent(), await row(n).locator(".reason").textContent()], [answer, reason], n);
+  const waiting = () => page.evaluate(() => [...document.querySelectorAll("#g-walls .check")].filter(c => !c.querySelector(".again").hidden).map(c => c.querySelector("h3").textContent));
+  const notice = () => page.locator("#g-stale").isVisible();
   // The drawing has to agree with the words: how many walls the line gets through.
-  const drawn = () => page.evaluate(() => [...document.querySelectorAll("#g-walls fieldset")].filter(f => new DOMMatrix(getComputedStyle(f, "::after").transform).d === 1).length);
+  const drawn = () => page.evaluate(() => [...document.querySelectorAll("#g-walls .check")].filter(f => new DOMMatrix(getComputedStyle(f, "::after").transform).d === 1).length);
   const is = async (text, passed, note) => { assert.equal(await say(), text, note); assert.equal(await drawn(), passed, "line: " + note); assert.equal(await page.getAttribute("body", "data-gate"), text === PASS ? "passed" : "stopped"); };
 
-  await is(unknown("Exact variant"), 0, "starts stopped, all unknown");
-  assert.equal(await page.locator(`#g-walls input[value="${UNKNOWN}"]:checked`).count(), 6);
-  for (let i = 0; i < 6; i++) { await set(names[i], YES); await is(i < 5 ? unknown(names[i + 1]) : PASS, i + 1, "one yes at a time"); }
-  for (let i = 0; i < 6; i++) for (const [v, text] of [[NO, no], [UNKNOWN, unknown]]) {
-    await preset("all"); await set(names[i], v); await is(text(names[i]), i, `${names[i]}: ${v}`);
+  await is(unknown("Authorization"), 5, "opens on a complete record without an approval");
+  assert.equal(await page.locator("#gate input, #gate [contenteditable], #gate textarea").count(), 0, "no answer can be chosen or typed");
+  const cases = { all: [PASS, 6], fit: [no("Fit"), 1], none: [unknown("Authorization"), 5], stale: [STALE, 5], group: [unknown("Exact variant"), 0], split: [no("Exact variant"), 0], vague: [unknown("Fit"), 1], refused: [no("Authorization"), 5] };
+  for (const [name, [text, passed]] of Object.entries(cases)) {
+    await choose(page, name); await is(text, passed, name);
+    assert.equal(await notice(), name === "stale", "stale notice: " + name);
+    assert.equal(await page.locator("#g-walls details[open]").count(), passed < 6 ? 1 : 0, "the evidence it stopped on is open");
+    assert.equal(await page.locator("#g-walls .beyond:visible").count(), Math.max(0, 5 - passed), "beyond the stop: " + name);
+    assert.equal(await page.locator("[data-case][aria-pressed=true]").count(), ["all", "fit", "none", "stale"].includes(name) ? 1 : 0);
   }
-  await preset("fit"); await is(no("Fit"), 1, "unmet need");
-  assert(await page.locator(`fieldset[data-check=Fit] input[value="${YES}"]`).isDisabled(), "a wool blend cannot be a verified yes for wool-free");
-  await preset("none"); await is(no("Authorization"), 5, "no authorization");
-  await preset("stale"); await is(`Stopped at Authorization. ${STALE}`, 5, "stale approval");
-  await set("Authorization", YES); await is(PASS, 6, "a renewed approval is bound to the new amount");
-  assert.match(await page.textContent("#g-approval"), /^Given for KNIT-NAVY-M, 1 for 92\.00 USD$/);
+  await shows("Authorization", NO, "The person refused this order.");
+  await choose(page, "split"); await shows("Exact variant", NO, "Inconsistent evidence: the page and its markup name different variants.");
+  assert.deepEqual(await waiting(), [], "nothing to check again before the order changes");
 
-  for (const [knob, value, back, first] of [["#g-sku", "KNIT-NAVY-L", "KNIT-NAVY-M", no("Exact variant")], ["#g-qty", "2", "1", unknown("Price and currency")],
-    ["#g-unit", "92.00", "80.00", unknown("Price and currency")], ["#g-cur", "EUR", "USD", unknown("Price and currency")]]) {
-    await preset("all"); await page.selectOption(knob, value);
-    assert.equal(await say(), `${first} ${STALE}`, `${knob} invalidates`);
-    if (knob === "#g-sku") assert(await page.locator(`fieldset[data-check="Exact variant"] input[value="${YES}"]`).isDisabled(), "another variant is not the one asked for");
+  for (const [knob, value, back, reopened, first] of [["#g-sku", "KNIT-NAVY-L", "KNIT-NAVY-M", names.slice(1, 5), no("Exact variant")], ["#g-qty", "2", "1", names.slice(2, 5), unknown("Price and currency")],
+    ["#g-unit", "92.00", "80.00", ["Price and currency"], unknown("Price and currency")], ["#g-cur", "EUR", "USD", ["Price and currency", "Eligibility"], unknown("Price and currency")]]) {
+    await choose(page, "all"); await page.selectOption(knob, value);
+    assert.equal(await say(), first, knob); assert(await notice(), knob + " makes the approval stale"); assert.deepEqual(await waiting(), reopened, knob);
+    assert(await page.locator("#g-approve").isDisabled() && await page.locator("#g-refuse").isDisabled(), "nothing to approve yet");
     await page.selectOption(knob, back);
-    for (const n of names.slice(0, 5)) await set(n, YES);
-    await is(`Stopped at Authorization. ${STALE}`, 5, `${knob}: changing it back does not revive the approval`);
-    await set("Authorization", YES); await is(PASS, 6, "renewed");
+    for (const n of await waiting()) await again(n);
+    await is(STALE, 5, `${knob}: changing it back does not revive the approval`);
+    await page.click("#g-approve"); await is(PASS, 6, "a fresh approval"); assert(!(await notice()));
   }
-  await preset("all"); await page.click("#g-expire"); await is(`Stopped at Authorization. ${STALE}`, 5, "expired approval");
-  await preset("reset"); await is(unknown("Exact variant"), 0, "reset");
-  assert.deepEqual(await page.evaluate(() => [g("g-sku"), g("g-qty"), g("g-unit"), g("g-cur"), document.getElementById("g-approval").textContent].map(String), await page.evaluate(() => { window.g = id => document.getElementById(id).value; })), ["KNIT-NAVY-M", "1", "80.00", "USD", "None"]);
+  await choose(page, "all"); await page.selectOption("#g-unit", "92.00"); await shows("Price and currency", UNKNOWN, "Order changed. Check again to confirm the total.");
+  await again("Price and currency"); await is(STALE, 5, "the old approval does not cover the new total");
+  assert.equal(await page.textContent("#g-approval"), "Given for KNIT-NAVY-M, 1 for USD 80.00");
+  await page.click("#g-approve"); assert.equal(await page.textContent("#g-approval"), "Given for KNIT-NAVY-M, 1 for USD 92.00"); await is(PASS, 6, "bound to the new total");
+  await page.click("#g-expire"); await is(STALE, 5, "expired"); assert(await page.locator("#g-expire").isDisabled());
+  await page.click("#g-approve"); await page.click("#g-refuse"); await is(no("Authorization"), 5, "refused");
+  // A contradiction is still there after checking again.
+  await choose(page, "fit"); await page.selectOption("#g-sku", "KNIT-BLACK-M"); await page.selectOption("#g-sku", "KNIT-NAVY-M");
+  for (const n of await waiting()) await again(n);
+  await is(no("Fit"), 1, "still a wool blend"); assert(await page.locator("#g-approve").isDisabled());
+  await page.click("#g-reset"); await is(no("Fit"), 1, "reset keeps the case"); assert.deepEqual(await waiting(), []);
+
   assert.equal(requests.length, loaded, "using the Gate makes no request");
   assert.deepEqual(await page.evaluate(async () => [localStorage.length, sessionStorage.length, document.cookie, (await indexedDB.databases()).length]), [0, 0, "", 0]);
   assert.equal(await page.getAttribute("#g-result", "role"), "status");
 
-  // Keyboard alone: tab to every control, see focus, operate a preset and a radio.
-  await page.reload();
+  // The item and the result fit a small laptop screen together, in the longest state.
+  for (const height of [720, 800, 900]) {
+    await page.setViewportSize({ width: 1280, height }); await choose(page, "stale");
+    const side = await page.evaluate(() => document.querySelector(".side").offsetHeight); assert(side <= height - 20, `side panel ${side} at height ${height}`);
+  }
+
+  // Keyboard alone: tab to every control, see focus, and take an order from changed to approved.
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.reload();
   const reached = [];
   for (let i = 0; i < 60; i++) {
     await page.keyboard.press("Tab");
     const f = await page.evaluate(() => {
       const e = document.activeElement; if (e === document.body) return null;
-      const shown = e.type === "radio" ? e.closest("label") : e, b = shown.getBoundingClientRect();
-      return { id: e.name || e.id || e.dataset.case || e.getAttribute("href"), outline: getComputedStyle(shown).outlineStyle, visible: b.bottom > 0 && b.top < innerHeight };
+      const b = e.getBoundingClientRect();
+      return { id: e.id || e.dataset.case || e.getAttribute("href") || e.tagName, outline: getComputedStyle(e).outlineStyle, visible: b.bottom > 0 && b.top < innerHeight };
     });
     if (!f) break;
     assert(f.outline === "solid" && f.visible, `focus shown on ${f.id}`); reached.push(f.id);
   }
-  for (const id of ["all", "fit", "none", "stale", "reset", "g-sku", "g-qty", "g-unit", "g-cur", "check-0", "check-5", "/#acquire"]) assert(reached.includes(id), `reached ${id}`);
+  for (const id of ["all", "fit", "none", "stale", "g-more", "g-reset", "g-sku", "g-qty", "g-unit", "g-cur", "g-approve", "g-refuse", "/#acquire"]) assert(reached.includes(id), `reached ${id}`);
+  assert.equal(reached.filter(id => id === "SUMMARY").length, 7, "the legend and six evidence lists");
   await page.focus("[data-case=all]"); await page.keyboard.press("Enter"); assert.equal(await say(), PASS);
-  await page.focus("input[name=check-3]:checked"); await page.keyboard.press("ArrowRight"); assert.equal(await say(), no("Availability"));
+  await page.selectOption("#g-unit", "92.00");
+  await row("Price and currency").locator(".again").focus(); await page.keyboard.press("Enter"); assert.equal(await say(), STALE);
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), YES, "focus goes to the new answer");
+  await page.focus("#g-approve"); await page.keyboard.press("Space"); assert.equal(await say(), PASS);
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), YES, "focus is not lost with the button");
+  await row("Fit").locator("summary").focus(); await page.keyboard.press("Enter"); assert(await row("Fit").locator(".evidence").isVisible());
 
   // The link from the landing page, and the link back.
   await page.goto(url); await page.click("text=Read the framework"); assert.equal(page.url(), url + "framework/");
@@ -176,7 +207,7 @@ async function framework(browser, url) {
   const plain = await open({ javaScriptEnabled: false }).catch(() => null);
   assert(plain, "opens without JavaScript");
   assert(await plain.locator("#gate-static").isVisible() && !(await plain.locator("#gate-app").isVisible()), "cases table without JavaScript");
-  assert.equal(await plain.locator("#gate-static tbody tr").count(), 4);
+  assert.equal(await plain.locator("#gate-static tbody tr").count(), 8);
   if (shots) await plain.locator("#gate").screenshot({ path: path.join(shots, "gate-no-javascript.png") });
   await plain.close();
   assert.deepEqual(problems, [], "console or network on /framework/");

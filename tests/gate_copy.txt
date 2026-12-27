@@ -1,0 +1,83 @@
+Invented data. Every page, claim and confirmation below is simulated.
+Simulated result, from invented evidence.
+Is this the item that was asked for?
+Does it meet the stated need?
+Is this still the amount, in this currency?
+Can it be supplied now?
+May it be sold this way, to this buyer, here?
+Did the person permit this variant, quantity and amount in this currency?
+What the tags mean
+Evidence for this check
+Selected variant shown and its own item code confirmed.
+Only the product group is identified, not this variant.
+Inconsistent evidence: the page and its markup name different variants.
+This is not the variant that was asked for.
+Confirmed specification meets the stated need.
+Fit is stated too vaguely to confirm the need.
+Confirmed specification does not meet the stated need.
+Order changed. Check again to confirm fit.
+Final total and currency confirmed for this order.
+No final total has been established for this order.
+Order changed. Check again to confirm the total.
+Confirmed for this variant, quantity and delivery address.
+Order changed. Check again to confirm supply.
+Stock is stated for the group, not this variant.
+Sale to this buyer, here, confirmed.
+Order changed. Check again to confirm eligibility.
+No limits are stated, which does not mean there are none.
+Approval on record for this exact variant, quantity and amount.
+No approval is on record.
+The person refused this order.
+The approval was given for a different order or has expired.
+Approval can be requested once the five checks above are verified.
+Beyond the stop
+Check again (simulated)
+Re-reads the invented evidence for the current order. It cannot remove a contradiction or a missing fact.
+Approve this order (simulated)
+Refuse this order (simulated)
+Let the approval expire
+Reset
+The line passes. Every check is a verified yes, for this variant, quantity and amount.
+Stopped at
+The answer is no.
+It cannot be verified, and unknown is not yes.
+Stopped at Authorization. The previous approval no longer matches the variant, quantity, amount, currency or valid state. Ask again.
+Earlier approval: no longer valid for this order.
+Every check has sufficient simulated evidence, and an approval is on record for this order.
+The item code is right, but the confirmed material is a wool blend and the stated need is wool-free.
+Every other check is verified, but no approval is on record. Unknown is not yes.
+Approved at USD 80.00. The confirmed total is now USD 92.00, so the approval no longer counts.
+More cases
+The page identifies the knit, but not this size and color.
+The page shows navy M; its markup names black M.
+The page says the knit suits most needs. That is not a fit.
+Every check is verified, and the person refused this order.
+Invented data. These are simulated results, not tests of any real store.
+All verified
+All six checks have sufficient simulated evidence; approval on record
+The line passes.
+Right identifier, unmet fit requirement
+Variant confirmed; material confirmed as wool blend; need wool-free
+Stopped at Fit. The answer is no.
+Fresh record, no authorization
+Five checks verified; no approval on record
+Stopped at Authorization. It cannot be verified, and unknown is not yes.
+Approval gone stale
+Five checks verified at USD 92.00; approval was for USD 80.00
+Only the product group
+No variant-level code; group view after reload
+Stopped at Exact variant. It cannot be verified, and unknown is not yes.
+Page and markup disagree
+Page shows navy M; markup names black M
+Stopped at Exact variant. The answer is no.
+Fit stated vaguely
+Fit given only as general prose
+Stopped at Fit. It cannot be verified, and unknown is not yes.
+Approval refused
+Five checks verified; approval refused
+Stopped at Authorization. The answer is no.
+seen directly in the simulated page.
+stated by the simulated page or its markup. A claim is recorded evidence, not established truth.
+concluded from other evidence.
+a required fact that is not there.
+supplied by the illustration, such as a fresh check or the person's approval.

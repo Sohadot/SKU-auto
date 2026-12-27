@@ -16,8 +16,8 @@ Stated purchase limits, what can change the final amount, whether the merchant d
 The line holds only if the variant identified is the variant understood, and the variant any authorization covers. If one link is unknown or stale, the right outcome is to stop and say why.
 The Gate
 The Gate is a fictional illustration. It runs in your browser with invented data, makes no network calls of its own and stores nothing.
-Take the fictional KNIT-NAVY-M. First confirm the exact variant and that it fits the stated need. Then answer four checks: price and currency, availability, eligibility, and authorization. Each answer is yes, no or cannot be verified. The line passes only when every answer is a verified yes in the illustration. Change the variant, quantity, amount or currency after approval, or let the approval become stale, and the previous approval no longer counts.
-Three ready-made cases show where it stops: the right identifier but an unmet fit requirement; a fresh record but no authorization; an approval that went stale after the amount changed.
+Take the fictional KNIT-NAVY-M. Each of the six checks shows the evidence it has, where that evidence comes from, and the answer that follows from it. You do not choose the answers. You change the order, check again, approve or let an approval lapse, and the line shows where it stops and why.
+A claim can stop the line, but a claim alone never makes a check a verified yes. The line passes only when every check is a verified yes in the illustration. Change the variant, quantity, amount or currency after approval, or let the approval become stale, and the previous approval no longer counts.
 It is not a product, a purchase, an AI agent or a score.
 How the framework is being tested
 On 27 December 2026, Sohadot observed a small, purposively chosen set of public product pages across automotive parts, consumer electronics and professional tools in a US/USD study context. Each unit is one purchasable variant, checked against 19 criteria fixed and dated before assessment.
