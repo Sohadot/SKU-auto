@@ -5,7 +5,7 @@ The site for [SKU.autos](https://sku.autos/), an independent digital asset owned
 ## What is here
 
 - `docs/` is the complete published site: plain HTML and CSS, no build step, no external requests. The landing page has no JavaScript. `docs/framework/` has one small script, `assets/gate.js`, for the Gate illustration; without it the page shows the same cases as a table.
-- `design/social-card.html` is the source of the social sharing image. `design/review/` holds full-page screenshots.
+- `design/social-card.html` is the source of the social sharing image. `design/review/` holds two screenshots of the landing page from its first release; later ones are not kept here.
 - `tests/` holds the checks. `tests/framework_copy.txt` is the approved text of `/framework/`, and the page must match it word for word.
 
 ## Publishing
@@ -17,7 +17,7 @@ GitHub Pages can serve the site as it is: deploy from the `main` branch, `/docs`
 ```
 python3 -m unittest discover tests     # static checks, standard library only
 node tests/browser.js                  # rendered checks, needs Playwright with Chromium
-node tests/browser.js design/review    # the same, and refreshes the screenshots
+node tests/browser.js ../review        # the same, and saves screenshots outside the repository
 ```
 
 ## The visual idea
