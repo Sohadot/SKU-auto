@@ -3,7 +3,7 @@
 This page defines the terms the framework uses, how they relate, and the rules that bind them. It is a working vocabulary proposed by Sohadot, not an industry standard. Where an established vocabulary already defines a term, such as schema.org for products and offers, this page follows it in meaning and does not replace it.
 ### Four distinct concepts
 The framework distinguishes four concepts in reasoning about a product and an action.
-- Knowledge: what is observed or what a source states, recorded as evidence, not automatically established as true.
+- Knowledge: what is observed or what a source states, recorded as evidence, not automatically established as true; for example, a price shown on a page with its currency.
 - Inference: what a system concludes from knowledge, for example that two listings refer to the same variant.
 - Permission: whether someone with the right to decide has allowed a specific action.
 - Action: the act itself, such as placing an order.
@@ -34,7 +34,7 @@ Knowledge and inference never become permission on their own. An action requires
 - Final-price determinant: a stated factor that can change the final amount, such as a shipping threshold, a fee or a tax condition. A stated determinant is not a known final total.
 - Machine-commerce profile: a public declaration by a merchant domain of an interface for agent commerce. A missing profile does not show that no interface exists.
 - Authorization: in this framework, a permission bound to a variant, quantity, amount, currency and valid state.
-- Approval tuple: in this framework, the set {variant, quantity, amount, currency, valid state} that an authorization covers.
+- Approval tuple: in this framework and its illustration, the set {variant, quantity, amount, currency, valid state} that an authorization covers.
 ### Evidence states
 For observing public pages, the framework records one of five states for each criterion:
 - Observed match: public evidence meets the criterion.
@@ -52,7 +52,7 @@ For deciding whether to act, The Gate uses three answers: yes, verified; no; can
 - In this framework, an authorization covers exactly one approval tuple.
 - An action requires an authorization whose approval tuple matches the current state.
 ### Constraints
-These constraints apply within this proposed framework and its illustration, The Gate.
+These constraints apply within this proposed framework and its illustration, The Gate. They are not a claim about every payment or authorization system.
 1. No identifier, structured markup or cart inclusion grants permission.
 2. Identity before everything: the line cannot pass beyond the identity check if the exact variant is not established.
 3. Unknown is not yes: any check that cannot be verified stops the line.
@@ -70,8 +70,8 @@ These constraints apply within this proposed framework and its illustration, The
 | The object comes first (fit to the stated need) | fit statement | sector fit evidence | Fit |
 | Unknown is not yes | evidence states; cannot be verified | not verifiable as a result in its own right; a public time or validity signal | every check starts at cannot be verified |
 | Permission is bound and expires | authorization, approval tuple, purchase constraint, final-price determinant | stated purchase constraints; final-price determinants; authorization recorded as not verifiable | Eligibility; Authorization; stale approval |
-| Autonomy means self-governing | authorization, purchase constraint, final-price determinant | stated purchase constraints; final-price determinants; publicly declared machine-commerce profile; authorization recorded as not verifiable | Eligibility; Authorization |
-| The line is one line | variant, offer facts and approval tuple, shared by every layer | all Identity, Intelligence and Governed Autonomy criteria | all six checks; the line stops at the first one that is not a verified yes |
-| Across industries | variant, fit statement, stable specification | visible distinguishing attributes; stable specifications kept apart; sector fit evidence | Exact variant; Fit |
+| Autonomy means self-governing | authorization, purchase constraint, final-price determinant, machine-commerce profile | stated purchase constraints; final-price determinants; publicly declared machine-commerce profile; authorization recorded as not verifiable | Eligibility; Authorization |
+| The line is one line | variant, offer facts, approval tuple, shared across the three layers | all Identity, Intelligence and Governed Autonomy criteria | all six checks; the line stops at the first check that is not a verified yes |
+| Across industries | variant, fit statement, stable specification | visible distinguishing attributes; stable specifications kept apart from offer state; sector fit evidence | Exact variant; Fit |
 | What a public page can and cannot show | machine-commerce profile | publicly declared machine-commerce profile, by one unauthenticated read | none |
 SKU.autos is an independent digital asset owned and developed by Sohadot. It is offered as a name and conceptual identity, not as an operating company, product or service.

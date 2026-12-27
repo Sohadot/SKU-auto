@@ -276,14 +276,12 @@ class ExhibitionTest(unittest.TestCase):
             self.assertIn(DISCLOSURE, page.body_text)
             ids = [t["id"] for _, t in page.tags if t.get("id")]
             self.assertEqual(len(ids), len(set(ids)), name)
-            data = json.loads(re.search(r'ld\+json">(.*?)</script>', self.html[name], re.S).group(1))
             if name:
-                self.assertEqual((data["@type"], data["url"]), ("WebPage", address))
                 title, description = PAGES[name]
                 self.assertIn(f"<title>{title}</title>", self.html[name])
-                self.assertEqual(data["name"], title)
                 if description:
-                    self.assertEqual({meta["description"], meta["og:description"], meta["twitter:description"], data["description"]}, {description})
+                    self.assertEqual({meta["description"], meta["og:description"], meta["twitter:description"]}, {description})
+                    self.assertNotIn("ld+json", self.html[name])  # human-readable only
 
     def test_only_the_framework_runs_a_script(self):
         for name, page in self.pages.items():

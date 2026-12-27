@@ -31,18 +31,6 @@
 <meta name="twitter:description" content="Definitions, relationships and constraints behind the SKU.autos framework: variant, identifier, offer facts, evidence states, permission and action.">
 <meta name="twitter:image" content="https://sku.autos/assets/sku-autos-social-v1.png">
 <meta name="twitter:image:alt" content="SKU.autos. The Autonomous SKU. From Identity to Autonomy. Parallel bars turn toward a wall; a single copper bar passes through its one opening.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://sku.autos/ontology/#webpage",
-  "url": "https://sku.autos/ontology/",
-  "name": "Ontology: Concepts of the Autonomous SKU | SKU.autos",
-  "description": "Definitions, relationships and constraints behind the SKU.autos framework: variant, identifier, offer facts, evidence states, permission and action.",
-  "isPartOf": { "@type": "WebSite", "@id": "https://sku.autos/#website", "url": "https://sku.autos/", "name": "SKU.autos" },
-  "inLanguage": "en"
-}
-</script>
 </head>
 <body class="fw onto-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -77,7 +65,7 @@
   <h2 id="four">Four distinct concepts</h2>
   <p class="lead">The framework distinguishes four concepts in reasoning about a product and an action.</p>
   <dl class="four">
-    <div><dt>Knowledge<span class="vh">:</span></dt><dd>what is observed or what a source states, recorded as evidence, not automatically established as true.</dd></div>
+    <div><dt>Knowledge<span class="vh">:</span></dt><dd>what is observed or what a source states, recorded as evidence, not automatically established as true; for example, a price shown on a page with its currency.</dd></div>
     <div><dt>Inference<span class="vh">:</span></dt><dd>what a system concludes from knowledge, for example that two listings refer to the same variant.</dd></div>
     <div><dt>Permission<span class="vh">:</span></dt><dd>whether someone with the right to decide has allowed a specific action.</dd></div>
     <div><dt>Action<span class="vh">:</span></dt><dd>the act itself, such as placing an order.</dd></div>
@@ -124,7 +112,7 @@
     <div><dt>Final-price determinant<span class="vh">:</span></dt><dd>a stated factor that can change the final amount, such as a shipping threshold, a fee or a tax condition. A stated determinant is not a known final total.</dd></div>
     <div><dt>Machine-commerce profile<span class="vh">:</span></dt><dd>a public declaration by a merchant domain of an interface for agent commerce. A missing profile does not show that no interface exists.</dd></div>
     <div><dt>Authorization<span class="vh">:</span></dt><dd>in this framework, a permission bound to a variant, quantity, amount, currency and valid state.</dd></div>
-    <div><dt>Approval tuple<span class="vh">:</span></dt><dd>in this framework, the set {variant, quantity, amount, currency, valid state} that an authorization covers.</dd></div>
+    <div><dt>Approval tuple<span class="vh">:</span></dt><dd>in this framework and its illustration, the set {variant, quantity, amount, currency, valid state} that an authorization covers.</dd></div>
   </dl>
 </section>
 
@@ -172,7 +160,7 @@
 
 <section class="room dark" aria-labelledby="constraints">
   <h2 id="constraints">Constraints</h2>
-  <p class="lead">These constraints apply within this proposed framework and its illustration, The Gate.</p>
+  <p class="lead">These constraints apply within this proposed framework and its illustration, The Gate. They are not a claim about every payment or authorization system.</p>
   <ol class="rules">
     <li><b>1.</b> <span>No identifier, structured markup or cart inclusion grants permission.</span></li>
     <li><b>2.</b> <span>Identity before everything: the line cannot pass beyond the identity check if the exact variant is not established.</span></li>
@@ -196,9 +184,9 @@
         <tr><th scope="row">The object comes first (fit to the stated need)</th><td data-l="Ontology terms">fit statement</td><td data-l="Framework criteria">sector fit evidence</td><td data-l="The Gate">Fit</td></tr>
         <tr><th scope="row">Unknown is not yes</th><td data-l="Ontology terms">evidence states; cannot be verified</td><td data-l="Framework criteria">not verifiable as a result in its own right; a public time or validity signal</td><td data-l="The Gate">every check starts at cannot be verified</td></tr>
         <tr><th scope="row">Permission is bound and expires</th><td data-l="Ontology terms">authorization, approval tuple, purchase constraint, final-price determinant</td><td data-l="Framework criteria">stated purchase constraints; final-price determinants; authorization recorded as not verifiable</td><td data-l="The Gate">Eligibility; Authorization; stale approval</td></tr>
-        <tr><th scope="row">Autonomy means self-governing</th><td data-l="Ontology terms">authorization, purchase constraint, final-price determinant</td><td data-l="Framework criteria">stated purchase constraints; final-price determinants; publicly declared machine-commerce profile; authorization recorded as not verifiable</td><td data-l="The Gate">Eligibility; Authorization</td></tr>
-        <tr><th scope="row">The line is one line</th><td data-l="Ontology terms">variant, offer facts and approval tuple, shared by every layer</td><td data-l="Framework criteria">all Identity, Intelligence and Governed Autonomy criteria</td><td data-l="The Gate">all six checks; the line stops at the first one that is not a verified yes</td></tr>
-        <tr><th scope="row">Across industries</th><td data-l="Ontology terms">variant, fit statement, stable specification</td><td data-l="Framework criteria">visible distinguishing attributes; stable specifications kept apart; sector fit evidence</td><td data-l="The Gate">Exact variant; Fit</td></tr>
+        <tr><th scope="row">Autonomy means self-governing</th><td data-l="Ontology terms">authorization, purchase constraint, final-price determinant, machine-commerce profile</td><td data-l="Framework criteria">stated purchase constraints; final-price determinants; publicly declared machine-commerce profile; authorization recorded as not verifiable</td><td data-l="The Gate">Eligibility; Authorization</td></tr>
+        <tr><th scope="row">The line is one line</th><td data-l="Ontology terms">variant, offer facts, approval tuple, shared across the three layers</td><td data-l="Framework criteria">all Identity, Intelligence and Governed Autonomy criteria</td><td data-l="The Gate">all six checks; the line stops at the first check that is not a verified yes</td></tr>
+        <tr><th scope="row">Across industries</th><td data-l="Ontology terms">variant, fit statement, stable specification</td><td data-l="Framework criteria">visible distinguishing attributes; stable specifications kept apart from offer state; sector fit evidence</td><td data-l="The Gate">Exact variant; Fit</td></tr>
         <tr><th scope="row">What a public page can and cannot show</th><td data-l="Ontology terms">machine-commerce profile</td><td data-l="Framework criteria">publicly declared machine-commerce profile, by one unauthenticated read</td><td data-l="The Gate">none</td></tr>
       </tbody>
   </table>
