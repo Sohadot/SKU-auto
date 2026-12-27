@@ -210,6 +210,12 @@ class FrameworkTest(unittest.TestCase):
                 self.assertTrue((ROOT / ref[3:]).is_file(), ref)
         self.assertIn('id="acquire"', (ROOT / "index.html").read_text(encoding="utf-8"))
 
+    def test_gate_uses_the_approved_words(self):
+        source = self.html + self.script
+        for line in (Path(__file__).parent / "gate_copy.txt").read_text(encoding="utf-8").strip().split("\n"):
+            self.assertIn(line, source)
+        self.assertNotRegex(self.html, r'type="(radio|checkbox|text)"|<input|<form')
+
     def test_gate_has_no_network_storage_or_evaluated_code(self):
         self.assertNotRegex(self.script, r"fetch|XMLHttp|WebSocket|EventSource|sendBeacon|import\b|storage|indexedDB|cookie|https?:|eval|innerHTML|location")
         self.assertNotRegex(self.css, r"https?:|@import|url\(")

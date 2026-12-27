@@ -4,9 +4,9 @@ The site for [SKU.autos](https://sku.autos/), an independent digital asset owned
 
 ## What is here
 
-- `docs/` is the complete published site: plain HTML and CSS, no build step, no external requests. Four pages: the landing page, `manifesto/`, `ontology/` and `framework/`. Only `framework/` has one small script, `assets/gate.js`, for the Gate illustration; without it the page shows the same cases as a table.
+- `docs/` is the complete published site: plain HTML and CSS, no build step, no external requests. Four pages: the landing page, `manifesto/`, `ontology/` and `framework/`. Only `framework/` has one small script, `assets/gate.js`, for the Gate illustration; without it the page shows the same cases as a table. In the Gate, every answer is derived from invented evidence; visitors cannot choose one.
 - `design/social-card.html` is the source of the social sharing image. `design/review/` holds two screenshots of the landing page from its first release; later ones are not kept here.
-- `tests/` holds the checks. `tests/*_copy.txt` hold the approved text of the manifesto, ontology and framework pages, and each page must match its file word for word.
+- `tests/` holds the checks. `tests/*_copy.txt` hold the approved text of the manifesto, ontology and framework pages, and each page must match its file word for word. `tests/gate_copy.txt` holds the approved wording of the Gate itself.
 
 ## Publishing
 
@@ -16,6 +16,7 @@ GitHub Pages can serve the site as it is: deploy from the `main` branch, `/docs`
 
 ```
 python3 -m unittest discover tests     # static checks, standard library only
+node tests/gate.js                     # the Gate's logic on its own, no browser
 node tests/browser.js                  # rendered checks, needs Playwright with Chromium
 node tests/browser.js ../review        # the same, and saves screenshots outside the repository
 ```

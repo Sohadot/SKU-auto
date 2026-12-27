@@ -111,32 +111,51 @@
   <div class="pair">
     <p class="lead">The Gate is a fictional illustration. It runs in your browser with invented data, makes no network calls of its own and stores nothing.</p>
     <div>
-      <p>Take the fictional KNIT-NAVY-M. First confirm the exact variant and that it fits the stated need. Then answer four checks: price and currency, availability, eligibility, and authorization. Each answer is yes, no or cannot be verified. The line passes only when every answer is a verified yes in the illustration. Change the variant, quantity, amount or currency after approval, or let the approval become stale, and the previous approval no longer counts.</p>
-      <p>Three ready-made cases show where it stops: the right identifier but an unmet fit requirement; a fresh record but no authorization; an approval that went stale after the amount changed.</p>
+      <p>Take the fictional KNIT-NAVY-M. Each of the six checks shows the evidence it has, where that evidence comes from, and the answer that follows from it. You do not choose the answers. You change the order, check again, approve or let an approval lapse, and the line shows where it stops and why.</p>
+      <p>A claim can stop the line, but a claim alone never makes a check a verified yes. The line passes only when every check is a verified yes in the illustration. Change the variant, quantity, amount or currency after approval, or let the approval become stale, and the previous approval no longer counts.</p>
       <p>It is not a product, a purchase, an AI agent or a score.</p>
     </div>
   </div>
 
   <div class="static" id="gate-static">
     <table>
-      <caption class="vh">The ready-made cases and where each one stops</caption>
-      <thead><tr><th scope="col">Case</th><th scope="col">Checks</th><th scope="col">Result</th></tr></thead>
+      <caption>Invented data. These are simulated results, not tests of any real store.</caption>
+      <thead><tr><th scope="col">Case</th><th scope="col">Evidence</th><th scope="col">Result</th></tr></thead>
       <tbody>
-        <tr><th scope="row">All verified</th><td data-l="Checks">All six: Yes, verified</td><td data-l="Result">The line passes. Every check is a verified yes, for this variant, quantity and amount.</td></tr>
-        <tr><th scope="row">Right identifier, unmet fit requirement</th><td data-l="Checks">Exact variant: Yes, verified. Fit: No. The need is wool-free; the knit is a wool blend.</td><td data-l="Result">Stopped at Fit. The answer is no.</td></tr>
-        <tr><th scope="row">Fresh record, no authorization</th><td data-l="Checks">Authorization: No. The other five: Yes, verified</td><td data-l="Result">Stopped at Authorization. The answer is no.</td></tr>
-        <tr><th scope="row">Approval gone stale</th><td data-l="Checks">Approved at 80.00 USD; the amount is now 92.00 USD. The other five: Yes, verified</td><td data-l="Result">Stopped at Authorization. The previous approval no longer matches the variant, quantity, amount, currency or valid state. Ask again.</td></tr>
+        <tr><th scope="row">All verified</th><td data-l="Evidence">All six checks have sufficient simulated evidence; approval on record</td><td data-l="Result">The line passes.</td></tr>
+        <tr><th scope="row">Right identifier, unmet fit requirement</th><td data-l="Evidence">Variant confirmed; material confirmed as wool blend; need wool-free</td><td data-l="Result">Stopped at Fit. The answer is no.</td></tr>
+        <tr><th scope="row">Fresh record, no authorization</th><td data-l="Evidence">Five checks verified; no approval on record</td><td data-l="Result">Stopped at Authorization. It cannot be verified, and unknown is not yes.</td></tr>
+        <tr><th scope="row">Approval gone stale</th><td data-l="Evidence">Five checks verified at USD 92.00; approval was for USD 80.00</td><td data-l="Result">Stopped at Authorization. The previous approval no longer matches the variant, quantity, amount, currency or valid state. Ask again.</td></tr>
+        <tr><th scope="row">Only the product group</th><td data-l="Evidence">No variant-level code; group view after reload</td><td data-l="Result">Stopped at Exact variant. It cannot be verified, and unknown is not yes.</td></tr>
+        <tr><th scope="row">Page and markup disagree</th><td data-l="Evidence">Page shows navy M; markup names black M</td><td data-l="Result">Stopped at Exact variant. The answer is no.</td></tr>
+        <tr><th scope="row">Fit stated vaguely</th><td data-l="Evidence">Fit given only as general prose</td><td data-l="Result">Stopped at Fit. It cannot be verified, and unknown is not yes.</td></tr>
+        <tr><th scope="row">Approval refused</th><td data-l="Evidence">Five checks verified; approval refused</td><td data-l="Result">Stopped at Authorization. The answer is no.</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="app" id="gate-app" hidden>
-    <div class="cases" role="group" aria-label="Ready-made cases">
-      <button type="button" data-case="all">All verified</button>
-      <button type="button" data-case="fit">Right identifier, unmet fit requirement</button>
-      <button type="button" data-case="none">Fresh record, no authorization</button>
-      <button type="button" data-case="stale">Approval gone stale</button>
-      <button type="button" data-case="reset" class="reset">Reset</button>
+    <div class="intro">
+      <p class="notice">Invented data. Every page, claim and confirmation below is simulated.</p>
+      <div class="cases" role="group" aria-label="Cases">
+        <button type="button" data-case="all">All verified</button>
+        <button type="button" data-case="fit">Right identifier, unmet fit requirement</button>
+        <button type="button" data-case="none">Fresh record, no authorization</button>
+        <button type="button" data-case="stale">Approval gone stale</button>
+        <label>More cases <select id="g-more" autocomplete="off"><option value="">Choose a case</option><option value="group">Only the product group</option><option value="split">Page and markup disagree</option><option value="vague">Fit stated vaguely</option><option value="refused">Approval refused</option></select></label>
+        <button type="button" id="g-reset" class="reset">Reset</button>
+      </div>
+      <p class="story" id="g-story"></p>
+      <details class="legend">
+        <summary>What the tags mean</summary>
+        <dl>
+          <div><dt class="tag observed">Observed</dt><dd>seen directly in the simulated page.</dd></div>
+          <div><dt class="tag claimed">Claimed</dt><dd>stated by the simulated page or its markup. A claim is recorded evidence, not established truth.</dd></div>
+          <div><dt class="tag inferred">Inferred</dt><dd>concluded from other evidence.</dd></div>
+          <div><dt class="tag missing">Missing</dt><dd>a required fact that is not there.</dd></div>
+          <div><dt class="tag simulated">Simulated</dt><dd>supplied by the illustration, such as a fresh check or the person's approval.</dd></div>
+        </dl>
+      </details>
     </div>
     <div class="side">
       <div class="docket" role="group" aria-labelledby="docket-h">
@@ -144,8 +163,7 @@
         <h3 id="docket-h">Fictional item</h3>
         <dl class="asked">
           <div><dt>Asked for</dt><dd>KNIT-NAVY-M</dd></div>
-          <div><dt>Stated need</dt><dd id="g-need"></dd></div>
-          <div><dt>Material</dt><dd>Wool blend</dd></div>
+          <div><dt>Stated need</dt><dd>Wool-free, size M</dd></div>
         </dl>
         <div class="knobs">
           <label>Variant <select id="g-sku" autocomplete="off"><option>KNIT-NAVY-M</option><option>KNIT-NAVY-L</option><option>KNIT-BLACK-M</option></select></label>
@@ -154,17 +172,37 @@
           <label>Currency <select id="g-cur" autocomplete="off"><option>USD</option><option>EUR</option></select></label>
         </div>
         <p class="total"><span>Total</span> <b id="g-total"></b></p>
-        <div class="approval"><p><span>Approval</span> <b id="g-approval"></b></p><button type="button" id="g-expire">Let the approval expire</button></div>
+        <div class="approval"><p><span>Approval</span> <b id="g-approval"></b></p><p class="lapsed" id="g-stale" hidden>Earlier approval: no longer valid for this order.</p><button type="button" id="g-expire">Let the approval expire</button></div>
       </div>
-      <p class="result" id="g-result" role="status"></p>
+      <div class="result"><p id="g-result" role="status"></p><p class="small">Simulated result, from invented evidence.</p></div>
     </div>
     <div class="walls" id="g-walls">
-      <fieldset data-check="Exact variant"><legend>Exact variant</legend><p>Is this the item that was asked for?</p></fieldset>
-      <fieldset data-check="Fit"><legend>Fit</legend><p>Does it meet the stated need?</p></fieldset>
-      <fieldset data-check="Price and currency"><legend>Price and currency</legend><p>Is this still the amount, in this currency?</p></fieldset>
-      <fieldset data-check="Availability"><legend>Availability</legend><p>Can it be supplied now?</p></fieldset>
-      <fieldset data-check="Eligibility"><legend>Eligibility</legend><p>May it be sold this way, to this buyer, here?</p></fieldset>
-      <fieldset data-check="Authorization"><legend>Authorization</legend><p>Did the person permit this variant, quantity and amount in this currency?</p></fieldset>
+      <div class="check" role="group" aria-labelledby="g-c1">
+        <h3 id="g-c1">Exact variant</h3>
+        <p class="question">Is this the item that was asked for?</p>
+      </div>
+      <div class="check" role="group" aria-labelledby="g-c2">
+        <h3 id="g-c2">Fit</h3>
+        <p class="question">Does it meet the stated need?</p>
+      </div>
+      <div class="check" role="group" aria-labelledby="g-c3">
+        <h3 id="g-c3">Price and currency</h3>
+        <p class="question">Is this still the amount, in this currency?</p>
+      </div>
+      <div class="check" role="group" aria-labelledby="g-c4">
+        <h3 id="g-c4">Availability</h3>
+        <p class="question">Can it be supplied now?</p>
+      </div>
+      <div class="check" role="group" aria-labelledby="g-c5">
+        <h3 id="g-c5">Eligibility</h3>
+        <p class="question">May it be sold this way, to this buyer, here?</p>
+      </div>
+      <div class="check" role="group" aria-labelledby="g-c6">
+        <h3 id="g-c6">Authorization</h3>
+        <p class="question">Did the person permit this variant, quantity and amount in this currency?</p>
+        <div class="decide"><button type="button" id="g-approve">Approve this order (simulated)</button><button type="button" id="g-refuse">Refuse this order (simulated)</button></div>
+      </div>
+      <p class="again-note" id="g-again-note" hidden>Re-reads the invented evidence for the current order. It cannot remove a contradiction or a missing fact.</p>
     </div>
   </div>
 </section>
