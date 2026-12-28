@@ -21,7 +21,7 @@ A claim can stop the line, but a claim alone never makes a check a verified yes.
 It is not a product, a purchase, an AI agent or a score.
 How the framework was tested
 On 27 December 2026, Sohadot observed a small, purposively chosen set of public product pages across automotive parts, consumer electronics and professional tools in a US/USD study context. Each unit is one purchasable variant, checked against 19 criteria fixed and dated before assessment.
-Each criterion is coded as observed match, observed unmet (conflicting, or a required public field observably missing), not verifiable, or not applicable. “Not verifiable” is a result in its own right: a field that cannot be observed, including through a tooling limitation, is not evidence that a merchant lacks it internally. Authorization is coded not verifiable for every page by design. Two coders assessed the same private evidence independently. Their original agreement and the limitations are reported in the published research report.
+Each criterion is coded as observed match, observed unmet (conflicting, or a required public field observably missing), not verifiable, or not applicable. “Not verifiable” is a result in its own right: a field that cannot be observed, including through a tooling limitation, is not evidence that a merchant lacks it internally. Authorization is coded not verifiable for every page by design. Two AI coding agents assessed the same private evidence independently. Their original agreement and the limitations are reported in the published research report.
 The published findings describe the pages observed, not a sector or a market. Merchants are not named, ranked or given composite scores.
 Read the Research Report
 The criteria
