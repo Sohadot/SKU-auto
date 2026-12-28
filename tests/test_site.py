@@ -232,6 +232,15 @@ PAGES = {
 }
 
 
+class ReportLinkTest(unittest.TestCase):
+    def test_one_button_on_the_landing_page_and_one_on_the_framework(self):
+        button = r'<a class="(plate|second)" href="https://zenodo\.org/records/25694920">Read the Research Report</a>'
+        for page, style in {"": "second", "framework": "plate", "manifesto": None, "ontology": None}.items():
+            html = (ROOT / page / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(re.findall(button, html), [style] if style else [], page)
+            self.assertEqual(html.count("zenodo"), 1 if style else 0, page)
+
+
 class ExhibitionTest(unittest.TestCase):
     """The four pages as one work."""
 

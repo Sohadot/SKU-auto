@@ -74,6 +74,35 @@ async function choose(page, name) {
   else { await page.click("[data-case=all]"); await page.selectOption("#g-more", name); }
 }
 
+// The report button: on both pages, readable against the room it stands in, on one line, and reached by keyboard.
+async function report(browser, url) {
+  await Promise.all(["", "framework/"].map(async name => {
+    const page = await browser.newPage({ reducedMotion: "reduce" }), link = page.getByRole("link", { name: "Read the Research Report", exact: true });
+    await page.goto(url + name); await page.evaluate(() => document.fonts.ready);
+    const look = () => link.evaluate(e => {
+      const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+      const clear = c => c === "rgba(0, 0, 0, 0)", style = getComputedStyle(e), b = e.getBoundingClientRect();
+      let room = e.parentElement; while (clear(getComputedStyle(room).backgroundColor)) room = room.parentElement;
+      const behind = getComputedStyle(room).backgroundColor, fill = clear(style.backgroundColor) ? behind : style.backgroundColor;
+      const inner = b.height - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 2 * parseFloat(style.borderTopWidth);
+      return { text: ratio(style.color, fill), edge: ratio(fill === behind ? style.borderTopColor : fill, behind), height: b.height, lines: Math.round(inner / parseFloat(style.lineHeight)), inside: b.left >= 0 && b.right <= document.documentElement.clientWidth };
+    });
+    for (const width of [320, 390, 768, 1024, 1440, 2560]) {
+      await page.setViewportSize({ width, height: 900 });
+      const r = await look(); assert(r.text >= 4.5 && r.edge >= 3 && r.height >= 44 && r.lines === 1 && r.inside, `report button on /${name} at ${width}: ${JSON.stringify(r)}`);
+    }
+    await link.hover(); assert((await look()).text >= 4.5, "readable when hovered");
+    let reached = false;
+    for (let i = 0; i < 80 && !reached; i++) { await page.keyboard.press("Tab"); reached = await link.evaluate(e => e === document.activeElement && getComputedStyle(e).outlineStyle === "solid"); }
+    assert(reached, "report button reached by keyboard on /" + name);
+    // Answered here, so the check never visits the record.
+    await page.route("https://zenodo.org/**", route => route.fulfill({ body: "" }));
+    await page.keyboard.press("Enter"); await page.waitForURL("https://zenodo.org/records/25694920");
+    await page.close();
+  }));
+}
+
 async function framework(browser, url) {
   const problems = [], requests = [];
   const open = async (options = {}) => {
@@ -268,7 +297,7 @@ async function framework(browser, url) {
     await page.keyboard.press("Tab"); await page.keyboard.press("Enter");
     assert.equal(await page.evaluate(() => document.activeElement.id), "main", "skip link moves focus");
     await page.close();
-    await Promise.all([framework(browser, url), everyPage(browser, url)]);
+    await Promise.all([framework(browser, url), everyPage(browser, url), report(browser, url)]);
     console.log("browser checks passed");
   } finally { await browser.close(); server.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
